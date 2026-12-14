@@ -1448,7 +1448,8 @@ function translatePage(){
   document.documentElement.lang=LANGUAGE_TAGS[X.lang]||'en';
   document.title=localize('望遠鏡繞射與成像實驗室','Telescope Diffraction & Imaging Lab');
   const languageLabel=document.querySelector('label[for="language"]'),languageText=LANGUAGE_LABELS[X.lang]||'Language';
-  languageLabel.textContent=languageText;$('language').setAttribute('aria-label',languageText);
+  if(languageLabel.textContent!==languageText)languageLabel.textContent=languageText;
+  if($('language').getAttribute('aria-label')!==languageText)$('language').setAttribute('aria-label',languageText);
   const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let n;
   while(n=walker.nextNode()){
     const raw=n.nodeValue,k=raw.trim();if(!k)continue;
